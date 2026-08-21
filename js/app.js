@@ -1,7 +1,7 @@
 // ==========================================================================
 // 1. 단일 진실 공급원 (Single Source of Truth) 상태 객체
 // ==========================================================================
-const GITHUB_USERNAME = "octocat"; // 본인의 GitHub ID로 변경
+const GITHUB_USERNAME = "leehnmn"; // 본인의 GitHub ID로 변경
 
 const appState = {
   // 테마 상태
