@@ -278,7 +278,7 @@ document.querySelectorAll(".section-observe").forEach(el => observer.observe(el)
 
 // Hero 타이핑 애니메이션
 const typingTarget = document.querySelector("#typing-text");
-const typingText = "프론트엔드 개발자입니다.";
+const typingText = "이현민 입니다.";
 let charIndex = 0;
 
 const runTypingEffect = () => {
