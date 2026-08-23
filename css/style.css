@@ -1,19 +1,24 @@
-/* 1. CSS 변수 정의 */
+/* ==========================================================================
+   1. CSS 변수 정의 (Design Tokens & Theming)
+   ========================================================================== */
+
+/* 기본 라이트 테마 색상 및 공통 스타일 변수 */
 :root {
-  --bg-color: #ffffff;
-  --bg-card: #f8f9fa;
-  --text-main: #212529;
-  --text-muted: #6c757d;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --border: #e9ecef;
-  --header-bg: rgba(255, 255, 255, 0.9);
-  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  --error: #ef4444;
-  --success: #10b981;
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --bg-color: #ffffff;                                    /* 기본 배경색 */
+  --bg-card: #f8f9fa;                                     /* 카드 및 보조 영역 배경색 */
+  --text-main: #212529;                                   /* 기본 텍스트 색상 */
+  --text-muted: #6c757d;                                  /* 부가 설명 텍스트 색상 */
+  --primary: #2563eb;                                     /* 브랜드 메인 포인트 색상 */
+  --primary-hover: #1d4ed8;                               /* 버튼 호버 시 색상 */
+  --border: #e9ecef;                                      /* 기본 테두리 색상 */
+  --header-bg: rgba(255, 255, 255, 0.9);                  /* 반투명 헤더 배경색 */
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);               /* 기본 그림자 효과 */
+  --error: #ef4444;                                       /* 에러 상태 색상 */
+  --success: #10b981;                                     /* 성공 상태 색상 */
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);    /* 공통 애니메이션 전환 속성 */
 }
 
+/* 다크 모드 적용 시 오버라이드할 테마 색상 변수 */
 [data-theme="dark"] {
   --bg-color: #121212;
   --bg-card: #1e1e1e;
@@ -26,17 +31,23 @@
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
-/* 2. 전역 스타일 & 리셋 */
+/* ==========================================================================
+   2. 전역 스타일 & 리셋 (Global Styles & Reset)
+   ========================================================================== */
+
+/* 기본 마진/패딩 제거 및 박스 모델 일관화 */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* 앵커 링크 클릭 시 부드러운 스크롤 이동 */
 html {
   scroll-behavior: smooth;
 }
 
+/* 전체 기본 타이포그래피 및 테마 전환 트랜지션 설정 */
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   background-color: var(--bg-color);
@@ -45,6 +56,7 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* 중앙 정렬용 레이아웃 컨테이너 */
 .container {
   width: 90%;
   max-width: 1100px;
@@ -52,6 +64,7 @@ body {
   padding: 4.5rem 0;
 }
 
+/* 섹션 공통 제목 스타일 */
 .section-title {
   font-size: 2rem;
   font-weight: 700;
@@ -59,7 +72,11 @@ body {
   text-align: center;
 }
 
-/* 3. Header & Navigation (Flexbox) */
+/* ==========================================================================
+   3. Header & Navigation (Flexbox 기반 네비게이션 바)
+   ========================================================================== */
+
+/* 상단 고정 헤더 */
 .header {
   position: fixed;
   top: 0;
@@ -70,6 +87,7 @@ body {
   transition: var(--transition);
 }
 
+/* 스크롤 시 적용되는 블러 및 배경 스타일 */
 .header.scrolled {
   background-color: var(--header-bg);
   backdrop-filter: blur(10px);
@@ -77,6 +95,7 @@ body {
   box-shadow: var(--shadow);
 }
 
+/* 네비게이션 내부 정렬 컨테이너 */
 .nav-container {
   display: flex;
   justify-content: space-between;
@@ -84,6 +103,7 @@ body {
   padding: 1rem 5%;
 }
 
+/* 로고 텍스트 */
 .logo {
   font-size: 1.25rem;
   font-weight: 800;
@@ -91,12 +111,14 @@ body {
   text-decoration: none;
 }
 
+/* 우측 조작 버튼 그룹 (테마 토글, 햄버거 메뉴) */
 .nav-controls {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
+/* 아이콘 버튼 공통 */
 .icon-btn {
   background: none;
   border: none;
@@ -104,6 +126,7 @@ body {
   cursor: pointer;
 }
 
+/* 모바일 햄버거 메뉴 버튼 */
 .hamburger-btn {
   background: none;
   border: none;
@@ -113,6 +136,7 @@ body {
   gap: 5px;
 }
 
+/* 햄버거 메뉴 3줄 선 */
 .hamburger-btn span {
   width: 24px;
   height: 2px;
@@ -120,6 +144,7 @@ body {
   transition: var(--transition);
 }
 
+/* 모바일 드롭다운 메뉴 (기본 숨김 상태) */
 .nav-menu {
   position: absolute;
   top: 100%;
@@ -132,10 +157,12 @@ body {
   border-bottom: 1px solid var(--border);
 }
 
+/* 햄버거 메뉴 활성화 시 펼침 */
 .nav-menu.active {
   max-height: 320px;
 }
 
+/* 네비게이션 링크 목록 */
 .nav-list {
   list-style: none;
   display: flex;
@@ -144,6 +171,7 @@ body {
   gap: 1.25rem;
 }
 
+/* 네비게이션 링크 스타일 */
 .nav-link {
   text-decoration: none;
   color: var(--text-main);
@@ -155,7 +183,11 @@ body {
   color: var(--primary);
 }
 
-/* 4. 버튼 및 인터랙션 컴포넌트 */
+/* ==========================================================================
+   4. 버튼 및 인터랙션 컴포넌트 (Buttons)
+   ========================================================================== */
+
+/* 기본 버튼 공통 스타일 */
 .btn {
   display: inline-block;
   padding: 0.75rem 1.5rem;
@@ -167,6 +199,7 @@ body {
   transition: var(--transition);
 }
 
+/* 주요 액션 버튼 (Primary) */
 .btn-primary {
   background-color: var(--primary);
   color: #ffffff;
@@ -177,6 +210,7 @@ body {
   transform: translateY(-2px);
 }
 
+/* 보조 액션 버튼 (Secondary) */
 .btn-secondary {
   background-color: transparent;
   border: 1px solid var(--border);
@@ -188,7 +222,11 @@ body {
   transform: translateY(-2px);
 }
 
-/* 5. Hero & About */
+/* ==========================================================================
+   5. Hero & About 섹션 (소개 영역)
+   ========================================================================== */
+
+/* 메인 Hero 영역 전체 */
 .hero-section {
   min-height: 85vh;
   display: flex;
@@ -213,6 +251,7 @@ body {
   gap: 1rem;
 }
 
+/* About 섹션 정렬 그리드 (모바일: 세로 배치) */
 .about-grid {
   display: flex;
   flex-direction: column;
@@ -221,6 +260,7 @@ body {
   text-align: center;
 }
 
+/* 원형 프로필 이미지 */
 .profile-img {
   width: 170px;
   height: 170px;
@@ -230,6 +270,7 @@ body {
   border: 4px solid var(--bg-card);
 }
 
+/* About 텍스트 설명 영역 */
 .about-text {
   display: flex;
   flex-direction: column;
@@ -237,7 +278,10 @@ body {
   color: var(--text-muted);
 }
 
-/* 6. Skills */
+/* ==========================================================================
+   6. Skills 섹션 (기술 스택 뱃지)
+   ========================================================================== */
+
 .skills-list {
   display: flex;
   flex-wrap: wrap;
@@ -246,6 +290,7 @@ body {
   list-style: none;
 }
 
+/* 개별 스킬 태그 */
 .skill-tag {
   background-color: var(--bg-card);
   padding: 0.6rem 1.2rem;
@@ -254,7 +299,11 @@ body {
   font-weight: 500;
 }
 
-/* 7. Projects (CSS Grid auto-fit / minmax) */
+/* ==========================================================================
+   7. Projects 섹션 (언어 필터 & 프로젝트 카드 그리드)
+   ========================================================================== */
+
+/* 언어 필터 버튼 컨테이너 */
 .filter-group {
   display: flex;
   justify-content: center;
@@ -263,6 +312,7 @@ body {
   margin-bottom: 2rem;
 }
 
+/* 개별 필터 버튼 */
 .filter-btn {
   padding: 0.4rem 1rem;
   border: 1px solid var(--border);
@@ -279,12 +329,14 @@ body {
   border-color: var(--primary);
 }
 
+/* 프로젝트 그리드 컨테이너 (모바일: 1열) */
 .projects-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
 }
 
+/* 개별 프로젝트 카드 */
 .project-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border);
@@ -312,6 +364,7 @@ body {
   margin-bottom: 1.25rem;
 }
 
+/* 사용 언어 및 Star 개수 영역 */
 .project-meta {
   display: flex;
   justify-content: space-between;
@@ -320,13 +373,14 @@ body {
   margin-bottom: 1rem;
 }
 
-/* UI States (Loading, Error, Empty) */
+/* UI 상태 박스 (로딩 스피너, 에러, 빈 상태 공통 컨테이너) */
 .state-box {
   grid-column: 1 / -1;
   text-align: center;
   padding: 4rem 1rem;
 }
 
+/* 로딩 스피너 애니메이션 */
 .spinner {
   width: 44px;
   height: 44px;
@@ -341,7 +395,10 @@ body {
   to { transform: rotate(360deg); }
 }
 
-/* 8. Contact Form */
+/* ==========================================================================
+   8. Contact Form (문의 폼)
+   ========================================================================== */
+
 .contact-form {
   max-width: 600px;
   margin: 0 auto;
@@ -361,10 +418,12 @@ body {
   font-size: 0.95rem;
 }
 
+/* 필수 입력 표시 (*) */
 .req {
   color: var(--error);
 }
 
+/* 입력 필드 (Input / Textarea) */
 .form-group input, .form-group textarea {
   padding: 0.8rem 1rem;
   border: 1px solid var(--border);
@@ -380,16 +439,19 @@ body {
   border-color: var(--primary);
 }
 
+/* 유효성 검사 실패 시 스타일 */
 .form-group input.invalid, .form-group textarea.invalid {
   border-color: var(--error);
 }
 
+/* 에러 메시지 텍스트 */
 .error-msg {
   color: var(--error);
   font-size: 0.825rem;
   min-height: 1.2rem;
 }
 
+/* 전송 완료 피드백 텍스트 */
 .form-feedback {
   margin-top: 1rem;
   text-align: center;
@@ -397,7 +459,11 @@ body {
   font-size: 1rem;
 }
 
-/* 9. Scroll Top Button & Scroll Observer */
+/* ==========================================================================
+   9. Scroll Top Button & Scroll Observer (인터랙션 요소)
+   ========================================================================== */
+
+/* 상단 이동 플로팅 버튼 */
 .scroll-top-btn {
   position: fixed;
   bottom: 2rem;
@@ -417,23 +483,29 @@ body {
   z-index: 999;
 }
 
+/* 스크롤 시 버튼 표시 클래스 */
 .scroll-top-btn.visible {
   opacity: 1;
   visibility: visible;
 }
 
+/* 스크롤 등장 애니메이션 요소 (초기 상태) */
 .section-observe {
   opacity: 0;
   transform: translateY(30px);
   transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* 뷰포트 진입 시 노출 클래스 */
 .section-observe.in-view {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* 10. Footer */
+/* ==========================================================================
+   10. Footer (푸터)
+   ========================================================================== */
+
 .footer {
   border-top: 1px solid var(--border);
   padding: 2.5rem 0;
@@ -463,9 +535,13 @@ body {
   color: var(--primary);
 }
 
-/* 11. 브레이크포인트 반응형 설계 */
-/* Tablet: 768px 이상 */
+/* ==========================================================================
+   11. 브레이크포인트 반응형 설계 (Media Queries)
+   ========================================================================== */
+
+/* 태블릿 반응형 (768px 이상) */
 @media (min-width: 768px) {
+  /* 햄버거 메뉴 숨김 및 가로 네비게이션으로 전환 */
   .hamburger-btn {
     display: none;
   }
@@ -484,23 +560,26 @@ body {
     gap: 2rem;
   }
 
+  /* About 섹션 가로 배치 */
   .about-grid {
     flex-direction: row;
     text-align: left;
     gap: 3rem;
   }
 
+  /* 프로젝트 그리드 반응형 다열 배치 (최소 너비 280px) */
   .projects-grid {
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   }
 
+  /* 푸터 좌우 정렬 */
   .footer-content {
     flex-direction: row;
     justify-content: space-between;
   }
 }
 
-/* Desktop: 1024px 이상 */
+/* 데스크톱 반응형 (1024px 이상) */
 @media (min-width: 1024px) {
   .container {
     padding: 6rem 0;
@@ -510,6 +589,7 @@ body {
     font-size: 3rem;
   }
 
+  /* 프로젝트 카드 최소 너비 320px로 확장 */
   .projects-grid {
     grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   }
