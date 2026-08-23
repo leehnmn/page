@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html lang="ko" data-theme="light">
 <head>
+  <!-- 문자 인코딩 및 뷰포트 반응형 메타 태그 -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Developer Portfolio</title>
+  
+  <!-- 스타일시트 및 지연 로딩(defer) JS 스크립트 연결 -->
   <link rel="stylesheet" href="css/style.css">
   <script src="js/app.js" defer></script>
 </head>
 <body>
-  <!-- Header (Flexbox 기반 & 테마/햄버거 컨트롤) -->
+  <!-- ======================================================================
+       1. Header & Navigation (상단 고정 헤더 및 모바일/데스크톱 반응형 네비게이션)
+       ====================================================================== -->
   <header class="header" id="header">
     <div class="nav-container">
+      <!-- 로고 링크 (클릭 시 메인 Hero 영역으로 이동) -->
       <a href="#hero" class="logo">HM.Folio</a>
       
+      <!-- 컨트롤 버튼 그룹 (다크 모드 토글 / 모바일 햄버거 메뉴) -->
       <div class="nav-controls">
         <button id="theme-toggle" class="icon-btn" aria-label="다크 모드 토글">🌙</button>
         <button id="hamburger" class="hamburger-btn" aria-label="메뉴 열기/닫기" aria-expanded="false">
@@ -20,6 +27,7 @@
         </button>
       </div>
 
+      <!-- 네비게이션 링크 목록 (모바일 드롭다운 / 데스크톱 가로 메뉴) -->
       <nav class="nav-menu" id="nav-menu">
         <ul class="nav-list">
           <li><a href="#hero" class="nav-link">Home</a></li>
@@ -32,12 +40,20 @@
     </div>
   </header>
 
+  <!-- ======================================================================
+       2. Main Content (주요 본문 영역)
+       ====================================================================== -->
   <main>
-    <!-- Hero Section -->
+    <!-- --------------------------------------------------------------------
+         2-1. Hero Section (메인 인트로 및 타이핑 효과 영역)
+         -------------------------------------------------------------------- -->
     <section id="hero" class="hero-section section-observe">
       <div class="container hero-content">
+        <!-- 타이핑 애니메이션이 삽입될 텍스트 영역 (#typing-text) -->
         <h1 class="hero-title">안녕하세요, <br><span id="typing-text"></span></h1>
         <p class="hero-desc">이현민 입니다.</p>
+        
+        <!-- 주요 CTA (Call To Action) 바로가기 버튼 그룹 -->
         <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">프로젝트 탐색</a>
           <a href="#contact" class="btn btn-secondary">문의하기</a>
@@ -45,14 +61,18 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- --------------------------------------------------------------------
+         2-2. About Section (자기소개 및 프로필 이미지 영역)
+         -------------------------------------------------------------------- -->
     <section id="about" class="about-section section-observe">
       <div class="container">
         <h2 class="section-title">About Me</h2>
         <div class="about-grid">
+          <!-- 프로필 이미지 래퍼 -->
           <div class="about-img-wrap">
             <img src="images/profile.jpg" alt="개발자 프로필 사진" class="profile-img">
           </div>
+          <!-- 개발 철학 및 소개 문구 -->
           <div class="about-text">
             <p>시맨틱 HTML과 반응형 CSS를 기반으로 모든 디바이스에서 쾌적한 접근성을 보장합니다.</p>
             <p>Vanilla JavaScript의 DOM 이벤트 루프와 비동기 처리를 이해하며, 상태 변화 중심의 UI 렌더링을 지향합니다.</p>
@@ -61,7 +81,9 @@
       </div>
     </section>
 
-    <!-- Skills Section -->
+    <!-- --------------------------------------------------------------------
+         2-3. Skills Section (보유 기술 스택 태그 목록)
+         -------------------------------------------------------------------- -->
     <section id="skills" class="skills-section section-observe">
       <div class="container">
         <h2 class="section-title">Skills</h2>
@@ -75,55 +97,70 @@
       </div>
     </section>
 
-    <!-- Projects Section (GitHub API 연동 & 언어별 필터) -->
+    <!-- --------------------------------------------------------------------
+         2-4. Projects Section (GitHub API 동적 렌더링 및 언어별 필터링 영역)
+         -------------------------------------------------------------------- -->
     <section id="projects" class="projects-section section-observe">
       <div class="container">
         <h2 class="section-title">Projects</h2>
         
-        <!-- 언어 필터 버튼 영역 -->
+        <!-- JS에서 동적으로 언어 필터 버튼이 생성·주입되는 컨테이너 -->
         <div id="filter-container" class="filter-group">
           <button class="filter-btn active" data-lang="all">All</button>
         </div>
 
-        <!-- 동적 렌더링 컨테이너 -->
+        <!-- GitHub API 결과 카드(또는 로딩/에러/빈 상태)가 삽입되는 그리드 컨테이너 -->
         <div id="projects-container" class="projects-grid"></div>
       </div>
     </section>
 
-    <!-- Contact Section (폼 유효성 검사 적용) -->
+    <!-- --------------------------------------------------------------------
+         2-5. Contact Section (문의 폼 및 실시간 유효성 검사 피드백 영역)
+         -------------------------------------------------------------------- -->
     <section id="contact" class="contact-section section-observe">
       <div class="container">
         <h2 class="section-title">Contact</h2>
+        <!-- novalidate: 브라우저 기본 툴팁 대신 JS 커스텀 유효성 검사 사용 -->
         <form id="contact-form" class="contact-form" novalidate>
+          <!-- 이름 입력 필드 -->
           <div class="form-group">
             <label for="user-name">이름 <span class="req">*</span></label>
             <input type="text" id="user-name" name="name" placeholder="홍길동" required autocomplete="name">
+            <!-- aria-live="polite": 스크린 리더에 에러 메시지 변경 사항 안내 -->
             <span class="error-msg" id="name-error" aria-live="polite"></span>
           </div>
 
+          <!-- 이메일 입력 필드 -->
           <div class="form-group">
             <label for="user-email">이메일 <span class="req">*</span></label>
             <input type="email" id="user-email" name="email" placeholder="example@domain.com" required autocomplete="email">
             <span class="error-msg" id="email-error" aria-live="polite"></span>
           </div>
 
+          <!-- 메시지 입력 영역 -->
           <div class="form-group">
             <label for="user-message">메시지 <span class="req">*</span></label>
             <textarea id="user-message" name="message" rows="5" placeholder="프로젝트 제안 또는 문의사항을 남겨주세요." required></textarea>
             <span class="error-msg" id="message-error" aria-live="polite"></span>
           </div>
 
+          <!-- 전송 버튼 및 제출 피드백 메시지 출력 영역 -->
           <button type="submit" class="btn btn-primary submit-btn">메시지 보내기</button>
+          <!-- aria-live="assertive": 전송 성공 피드백을 즉시 스크린 리더에 알림 -->
           <div id="form-feedback" class="form-feedback" aria-live="assertive"></div>
         </form>
       </div>
     </section>
   </main>
 
-  <!-- Scroll Top Button -->
+  <!-- ======================================================================
+       3. Scroll Top Button (페이지 상단 이동 플로팅 버튼)
+       ====================================================================== -->
   <button id="scroll-top" class="scroll-top-btn" aria-label="페이지 맨 위로 이동">↑</button>
 
-  <!-- Footer -->
+  <!-- ======================================================================
+       4. Footer (저작권 표시 및 외부 SNS/GitHub 링크)
+       ====================================================================== -->
   <footer class="footer">
     <div class="container footer-content">
       <p>&copy; 2026 Developer Name. All rights reserved.</p>
